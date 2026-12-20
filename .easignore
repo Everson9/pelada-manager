@@ -1,0 +1,13 @@
+# O EAS empacota o projeto inteiro e o tarball morre em symlink no Windows
+# (EPERM em .agents/skills -> .claude). Nada disto entra no APK.
+.agents/
+.claude/
+.lgpd/
+.specs/
+.uat-profiles/
+backups/
+dist/
+graphify-out/
+tests/
+scripts/carga-*.mjs
+*.log

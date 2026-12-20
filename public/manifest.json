@@ -1,0 +1,21 @@
+{
+  "short_name": "Pelada Manager",
+  "name": "Pelada Manager - Gestão de Pelada",
+  "icons": [
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#06111F",
+  "background_color": "#06111F"
+}

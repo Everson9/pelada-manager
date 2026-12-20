@@ -1,0 +1,25 @@
+-- Sai o teto mudo de `app_errors`; fica o que conta e registra.
+--
+-- `trg_app_errors_rate_limit` (de `20260821090000`) descarta a partir de 50
+-- linhas por usuário a cada 10 minutos, **em silêncio** — `return null`, sem
+-- deixar rastro nenhum. Ele foi a coisa certa no dia em que foi escrito: havia
+-- uma linha por ocorrência e nenhuma outra defesa.
+--
+-- Com `20260827140000`, repetição virou contagem: mil ocorrências do mesmo erro
+-- são uma linha com `occurrences = 1000`, e nem chegam a este gatilho (o de
+-- contagem roda antes, por ordem alfabética, e devolve null pro duplicado). O
+-- que sobrava pra ele cortar eram os grupos NOVOS — e cortá-los sem dizer é
+-- justamente o defeito que a spec `app-errors-com-teto` foi escrita pra
+-- resolver: some informação sem dizer que sumiu, no momento em que ela mais
+-- vale.
+--
+-- Na prática, hoje, ele era o teto ativo: 50 grupos novos por usuário a cada 10
+-- minutos, contra os 200 por hora do novo. O novo é comparável em rigor e
+-- **registra o corte** numa linha `app_errors_teto` com contador próprio.
+--
+-- Nota honesta pra quem ler depois: a auditoria de limites de 27/08 afirmou que
+-- `app_errors` não tinha "nenhuma trava". Estava errado — este gatilho existia,
+-- e eu não abri o arquivo em que ele mora. O relatório foi corrigido no mesmo
+-- dia. O achado de fundo continuava certo pelo motivo errado.
+drop trigger if exists app_errors_rate_limit on app_errors;
+drop function if exists trg_app_errors_rate_limit();

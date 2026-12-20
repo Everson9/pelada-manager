@@ -1,0 +1,46 @@
+# Cabeçalhos do Cloudflare Pages — tradução 1:1 do vercel.json, que era onde
+# moravam o CSP, os cabeçalhos de segurança e as regras de cache. Este arquivo
+# vive em public/ porque o `expo export` copia public/ pra dentro de dist/, e o
+# Pages lê dist/_headers no deploy.
+#
+# CSP errado não dá erro na tela: faz o Turnstile ou o Supabase pararem de
+# responder em silêncio. Ao mexer aqui, conferir no site publicado que o login
+# (Turnstile) e o app (Supabase) seguem vivos — é a armadilha nº 1 da migração
+# (~/Vault pendencias, decidido em 27/08).
+#
+# Regras empilham: todas as que casarem se aplicam — e cabeçalho repetido é
+# SOMADO, não substituído (verificado no primeiro deploy: entry-*.js saiu com
+# immutable E max-age=0 na mesma resposta). Exceção que quer substituir precisa
+# desanexar o valor herdado primeiro, com `! Cache-Control`.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-67fhrP0+BkBqmgGGXTtgiVO/9EQs3QruYNU/7fnRkI8=' 'unsafe-eval' blob: https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self' data:; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co https://photon.komoot.io https://viacep.com.br https://api.open-meteo.com https://challenges.cloudflare.com https://cloudflareinsights.com; frame-src https://www.google.com https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+/_expo/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_expo/static/js/web/entry-*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/_expo/static/js/web/__common-*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/_expo/static/js/web/__expo-metro-runtime-*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate

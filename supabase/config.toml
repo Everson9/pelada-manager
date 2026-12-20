@@ -1,0 +1,23 @@
+[functions.legacy-email-migration]
+verify_jwt = false
+
+# Chamadas direto pela Asaas/Stripe, sem JWT do Supabase — autenticação real
+# é o token/assinatura própria de cada provedor, checado dentro da function.
+# Sem isso declarado aqui, um `supabase functions deploy` sem passar
+# --no-verify-jwt na mão volta pro padrão (exige JWT) e quebra o webhook em
+# silêncio — já aconteceu uma vez nesta sessão (2026-08-19), corrigido na
+# hora só porque testei logo depois de deployar.
+[functions.asaas-webhook]
+verify_jwt = false
+
+
+# Chamada só pelo pg_cron (net.http_post), sem JWT — autenticação é o
+# header x-asaas-reconcile-cron com o secret do vault.
+[functions.asaas-reconcile-checkouts]
+verify_jwt = false
+
+# Chamada só pelo pg_cron, sem JWT — a autenticação é o header
+# `x-asaas-cancel-orphans-cron`, conferido dentro da function. Mesmo arranjo do
+# asaas-reconcile-checkouts.
+[functions.asaas-cancel-orphans]
+verify_jwt = false

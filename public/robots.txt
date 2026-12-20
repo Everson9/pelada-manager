@@ -1,0 +1,38 @@
+# Uma coisa só: deixar entrar a porta da rua e nada mais.
+# Sem linha em branco entre o User-agent e as regras — grupo separado por linha
+# vazia é ignorado por parser estrito, e aí nenhuma destas regras vale.
+User-agent: *
+Allow: /$
+Allow: /privacy
+Allow: /terms
+Allow: /og.png
+Allow: /logo192.png
+Allow: /logo512.png
+Allow: /manifest.json
+Allow: /sitemap.xml
+Disallow: /admin
+Disallow: /auth-handoff
+Disallow: /birthdays
+Disallow: /checkout-cancel
+Disallow: /checkout-success
+Disallow: /classificacao
+Disallow: /create-event
+Disallow: /financeiro
+Disallow: /goleiros
+Disallow: /history
+Disallow: /invite
+Disallow: /login
+Disallow: /manage
+Disallow: /matchday
+Disallow: /mercado
+Disallow: /minha-carta
+Disallow: /mural
+Disallow: /notifications
+Disallow: /peladas
+Disallow: /proximos-times
+Disallow: /ranking
+Disallow: /reset-password
+Disallow: /roster
+Disallow: /sorteio-livre
+
+Sitemap: https://exemplo.com/sitemap.xml

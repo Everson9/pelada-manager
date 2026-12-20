@@ -1,0 +1,88 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env
+.env*.local
+
+# capturas locais de debug do assistente, nunca commitar
+/scratchpad_*
+
+# typescript
+*.tsbuildinfo
+
+app-example
+
+# generated native folders
+/ios
+/android
+
+# supabase CLI local state
+supabase/.temp/
+
+
+# arquivos locais do usuário, nunca commitar
+/input/
+/artifacts/
+
+# dumps do banco (dado real de usuário — nunca commitar)
+/backups/
+
+# credencial FCM (Firebase) — sobe pro EAS via `eas credentials`, nunca pro git
+firebase-fcm-key.json
+
+# modelo/wasm do @imgly/background-removal, baixado por scripts/fetch-bgremoval-assets.js
+# (54MB — refeito a cada build, não faz sentido no histórico do git)
+/public/bgremoval/
+
+# Perfis do UAT — guardam sessao de conta real
+.uat-profiles/
+prints/
+
+# Saida gerada do graphify — grafo reconstruivel, 113k linhas no repo por engano
+graphify-out/
+
+# Backups locais de config
+*.bak
+/.tmp-sql/
+
+# chave de servico lida da vault durante medicao — nunca versionar
+.chave-servico
+metricas*.csv
+.fase
+
+# Sessão de navegador gravada pelo dogfood/UAT: o arquivo guarda access_token e
+# refresh_token de verdade da conta usada no teste. Commitado uma vez em
+# 4902f5d — repo privado e conta de seed, mas credencial em git é credencial
+# vazada quando o repo deixar de ser privado.
+**/auth-state.json
+.medicao-escritas.json
